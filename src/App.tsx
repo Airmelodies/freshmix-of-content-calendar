@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BrowserRouter, Navigate, Routes, Route, useLocation, useSearchParams } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider } from "@/lib/auth/auth-provider";
 import { useAuth } from "@/lib/auth/auth-provider";
@@ -13,7 +13,6 @@ import Landing from "./pages/landing";
 import SignIn from "./pages/sign-in";
 import SignUp from "./pages/sign-up";
 import AuthCallback from "./pages/auth/callback";
-import OAuthConsent from "./pages/auth/oauth-consent";
 import CreatePage from "./pages/create";
 import CalendarPage from "./pages/publish";
 import NotFound from "./pages/not-found";

@@ -21,21 +21,15 @@ import { ComposerModal } from "@/components/composer/composer-modal";
 import { EmptyState } from "./components/empty-state";
 import type { Card } from "@/data/seed";
 import { useAuth } from "@/lib/auth/auth-provider";
-import { useWebMCP } from "use-webmcp-tool";
-import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 type ViewMode = "board" | "gallery";
-
-const listIdeasInputSchema = { type: "object", properties: {}, additionalProperties: false };
 
 export default function CreatePage() {
   const { state, actions } = usePeekable();
   const { setOpenMobile } = useShadcnSidebar();
   const { user } = useAuth();
   const provider = useDataProvider();
-  const { data: cards, isLoading: cardsLoading } = provider.useCards({});
-  const { data: columns } = provider.useColumns();
-  const { data: pillars } = provider.useContentPillars();
+  const { data: cards } = provider.useCards({});
   const { mutate: ensureWorkspaceDefaults } = provider.useEnsureWorkspaceDefaults();
 
   const [view, setView] = useState<ViewMode>("board");

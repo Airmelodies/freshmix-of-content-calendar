@@ -9,10 +9,6 @@ import { ComposerModal } from "@/components/composer/composer-modal";
 import { EmptyState } from "./components/empty-state";
 import { useCalendarState } from "./components/use-calendar-state";
 import type { Post } from "@/data/seed";
-import { useWebMCP } from "use-webmcp-tool";
-import { runWebMCPTool } from "@/lib/webmcp-telemetry";
-
-const listPostsInputSchema = { type: "object", properties: {}, additionalProperties: false };
 
 export default function PublishPage() {
   const provider = useDataProvider();
@@ -47,7 +43,7 @@ export default function PublishPage() {
     [range, filters.platform, activeContentPillarIds, filters.status]
   );
 
-  const { data: posts, isLoading: postsLoading } = provider.usePosts(postFilters);
+  const { data: posts } = provider.usePosts(postFilters);
   const { data: postsWithMetrics } = provider.usePostsWithMetrics(postFilters);
   const { data: pillars } = provider.useContentPillars();
 

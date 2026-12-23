@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { DEFAULT_AUTHED_ROUTE } from "@/lib/auth/constants";
-import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 /**
  * /auth/callback — where every OAuth (Google/Apple) and email-confirmation link lands.
@@ -22,8 +21,6 @@ export default function AuthCallback() {
   const navigate = useNavigate();
   const ran = useRef(false);
   const [failed, setFailed] = useState(false);
-  const next = new URL(window.location.href).searchParams.get("next");
-  const returnPath = next !== null ? oauthReturnPath(next) : DEFAULT_AUTHED_ROUTE;
 
   useEffect(() => {
     if (ran.current) return; // StrictMode double-invoke / re-render guard
