@@ -28,6 +28,8 @@ export interface SocialAuthButtonsProps {
   mode?: "signin" | "signup";
   /** Only include providers the project has configured. Default both. */
   providers?: SocialProvider[];
+  /** Validated same-origin path to visit after authentication. */
+  returnPath?: string;
   className?: string;
 }
 
@@ -77,6 +79,7 @@ const label = (mode: "signin" | "signup", provider: string) =>
 export function SocialAuthButtons({
   mode = "signin",
   providers = ["google", "apple"],
+  returnPath,
   className,
 }: SocialAuthButtonsProps) {
   const [pending, setPending] = useState<SocialProvider | null>(null);

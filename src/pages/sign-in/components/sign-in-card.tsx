@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { IconLoader2 } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { SocialAuthButtons } from "@/components/base/social-auth-buttons";
 import { useAuth } from "@/lib/auth/auth-provider";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 import ForgotPasswordCard from "./forgot-password-card";
 
 type ViewState = "sign-in" | "forgot-password";

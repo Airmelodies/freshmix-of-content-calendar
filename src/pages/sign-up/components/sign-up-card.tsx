@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { IconLoader2 } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { SocialAuthButtons } from "@/components/base/social-auth-buttons";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { DEFAULT_AUTHED_ROUTE } from "@/lib/auth/constants";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 type ViewState = "form" | "success";
 
